@@ -1,0 +1,20 @@
+name: Windows - Libmanager
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Start Building ...
+    runs-on: windows-latest
+    steps:
+      - name: Downloading & install
+        run: |
+          Invoke-WebRequest -Uri "https://github.com/chamod12/em_win_10_github_rdp/raw/main/Downloads.bat" -OutFile "Downloads.bat"
+          cmd /c Downloads.bat
+
+      - name: Connect to LibManager
+        run: cmd /c show.bat
+
+      - name: Time Counter
+        run: cmd /c loop.bat
